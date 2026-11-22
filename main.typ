@@ -48,9 +48,9 @@
   lang: "de",
   authors: (
     (
-      name: "Tristan Kundrat",
-      email: "tristan.kundrat@tha.de",
-      matrikelnr: "Matrikelnummer: 12312312313",
+      name: "Muhammet Keser",
+      email: "muhammet.keser@tha.de",
+      matrikelnr: "Matrikelnummer: 2180937",
     ),
   ),
   logo: image("assets/Technische_Hochschule_Augsburg_2025_logo.svg"),
@@ -78,22 +78,42 @@ Am Anfang Ihres Berichtes geben Sie einen kurzen Überblick über die Eckdaten I
 - Kurze Beschreibung Ihres Hauptprojektes
 - Welchen Beitrag haben Sie zur Lösung der Probleme geleistet?
 
-== Motivation
-Warum haben Sie sich für dieses Projekt bzw. diese Firma entschieden?
+#pagebreak()
 
+== Motivation
+Im Rahmen des siebten Fachsemesters des Studiengangs Technische Informatik an der Technischen Hochschule Augsburg wurde das Pflichtpraktikum bei der TUXEDO Computers GmbH im Zeitraum vom 01.10.2026 bis voraussichtlich März 2026 absolviert. TUXEDO Computers mit Sitz in Augsburg ist auf die Entwicklung und Fertigung maßgeschneiderter, Linux-optimierter Notebooks und Desktop-PCs spezialisiert. Der Praxiseinsatz erfolgte in der Abteilung Quality Assurance & Installations (QA/I) mit Schwerpunkt auf der Softwareentwicklung. 
+
+Die zentrale Aufgabe der QA/I-Abteilung besteht darin, das zuverlässige Zusammenspiel von Hardware, Firmware und dem hauseigenen Betriebssystem TUXEDO OS sicherzustellen sowie Fertigungs- und Installationsprozesse abzusichern. Angesichts steigender Anforderungen an Qualität, Skalierbarkeit und Effizienz kommt der Automatisierung von Prüf- und Installationsprozessen eine besondere Bedeutung zu. Automatisierte Verfahren reduzieren Fehlerquellen, erhöhen die Reproduzierbarkeit von Testergebnissen und ermöglichen eine effiziente Qualitätssicherung in modernen Hardware-Manufakturen. 
+
+Darüber hinaus gewinnen hardwarenahe Softwareentwicklung, Linux-basierte Systeme sowie Technologien wie das Unified Extensible Firmware Interface (UEFI), das Basic Input/Output System (BIOS) und Firmware zunehmend an Bedeutung. Sie bilden die Grundlage für die Kommunikation zwischen Hardware und Betriebssystem und spielen eine wesentliche Rolle für Stabilität, Sicherheit und Leistungsfähigkeit moderner Computersysteme. Die Entwicklung von Automatisierungslösungen in diesem Umfeld verbindet Kenntnisse aus den Bereichen Softwareentwicklung, Betriebssysteme und Rechnerarchitektur und stellt damit ein besonders relevantes Anwendungsfeld der Technischen Informatik dar.  
+
+Vor diesem Hintergrund lag der Schwerpunkt des Praktikums auf der Konzeption und Entwicklung robuster Automatisierungsskripte für Installations-, Konfigurations- und Prüfprozesse. Die Tätigkeiten ermöglichten Einblicke in professionelle Entwicklungsabläufe sowie in den praktischen Umgang mit UEFI-Umgebungen, Debugging-Verfahren und internen Entwicklungswerkzeugen.
+#pagebreak()
+  
 == Projektziele und/oder Aufgabenbereiche
 Hier können Sie gerne variieren. Motivation der Firma. Welche Motivation hat die Firma diese Fragestellung zu bearbeiten? Warum ist es wichtig diese Probleme zu lösen oder entsprechende Software zu entwickeln?
 
 == Inhaltsangabe
 Schreiben zu jedem Kapitel mindestens zwei Sätze, um dem Leser einen schnellen Überblick zu verschaffen.
 
-
+#pagebreak()
 = Unternehmen
-Geben Sie einen (kurzen) Überblick in #emph[eigenen] Worten über das Unternehmen. Auch wenn es sicher jede Menge an Informationen zum Unternehmen gibt, sollten Sie diese knapp zusammenfassen und eher auf entsprechende Quellen verweisen. Die Gestaltung der Abschnitte bleibt Ihnen überlassen. Vermeiden Sie jedoch große Organigramme oder Landkarten da sich deren Informationsgehalt in Grenzen hält. Der Umfang des Kapitels sollte insgesamt zwischen eineinhalb und zwei Seiten betragen.
+Dieses Kapitel gibt einen Überblick über die TUXEDO Computers GmbH als Unternehmen sowie deren organisatorische Struktur. Zunächst werden die allgemeinen Unternehmensdaten, die Historie und die Kernkompetenzen beleuchtet. Im Anschluss erfolgt eine detaillierte Betrachtung der Abteilung Quality Assurance & Installations (QA/I), in der das Praktikum absolviert wurde, sowie deren Einordnung in die Gesamtprozesse des Unternehmens. 
 
 == Unternehmensdaten
-Mögliche Fragestellungen sind:
 
+Die TUXEDO Computers GmbH ist ein deutsches IT-Unternehmen, das sich auf die Entwicklung, Fertigung und den Vertrieb von Linux-optimierter Hardware spezialisiert hat. Das Unternehmen wurde am 1. Februar 2004 von Herbert Feiler in Bayreuth gegründet. Nach einem späteren Standort in Königsbrunn befindet sich der Hauptsitz des Unternehmens seit 2019 in Augsburg. Von dort aus werden unter anderem die Softwareentwicklung, organisatorische Prozesse sowie ein Großteil des internationalen Vertriebs koordiniert @tuxwiki
+
+Die Entwicklung des Unternehmens ist eng mit der Open-Source-Community verbunden. Ursprünglich entstand TUXEDO Computers aus einem kleinen Onlineshop und Blog, der sich zunächst auf Linux-bezogene Softwareprodukte und Merchandise konzentrierte. Im Laufe der Zeit entwickelte sich daraus ein europaweit tätiger Anbieter von Linux-optimierter Hardware @tuxwiki @tuxart1. Der Firmenname leitet sich vom offiziellen Linux-Maskottchen „Tux“ ab, dessen Erscheinungsbild an einen Smoking (englisch: tuxedo) erinnert. 
+
+Das zentrale Geschäftsfeld des Unternehmens umfasst die Entwicklung und den Vertrieb von Notebooks, Desktop-PCs und Workstations, die speziell für den Einsatz mit Linux-Betriebssystemen konzipiert sind. Im Gegensatz zu vielen konventionellen Hardwareherstellern wird Linux nicht lediglich als alternative Installationsmöglichkeit betrachtet, sondern bereits während der Entwicklung der Systeme berücksichtigt. Hierbei werden sowohl Hardwarekomponenten als auch Firmware- und Softwarelösungen gezielt aufeinander abgestimmt, um eine möglichst hohe Systemstabilität und Kompatibilität zu gewährleisten. 
+
+Neben der Hardwareentwicklung stellt die Softwareentwicklung einen weiteren wichtigen Bestandteil des Unternehmens dar. Dazu zählen unter anderem das hauseigene Betriebssystem „TUXEDO OS“, welches auf Ubuntu beziehungsweise Debian basiert, sowie verschiedene systemnahe Werkzeuge und Konfigurationsprogramme, beispielsweise das „TUXEDO Control Center“ @tuxwiki. Die Fertigung und Konfiguration der Geräte erfolgt überwiegend am Produktionsstandort in Leipzig. 
+
+// Geben Sie einen (kurzen) Überblick in #emph[eigenen] Worten über das Unternehmen. Auch wenn es sicher jede Menge an Informationen zum Unternehmen gibt, sollten Sie diese knapp zusammenfassen und eher auf entsprechende Quellen verweisen. Die Gestaltung der Abschnitte bleibt Ihnen überlassen. Vermeiden Sie jedoch große Organigramme oder Landkarten da sich deren Informationsgehalt in Grenzen hält. Der Umfang des Kapitels sollte insgesamt zwischen eineinhalb und zwei Seiten betragen.
+#pagebreak()
+Mögliche Fragestellungen sind:
+HIER DIE FRAGEN
 - Welche Größe hat das Unternehmen?
 - Wie ist die Unternehmensstruktur?
 - Wo hat das Unternehmen Niederlassungen?
@@ -101,6 +121,9 @@ Mögliche Fragestellungen sind:
 - Welche Geschäftsfelder gibt es?
 
 == Abteilungs-/Teamdaten
+Während meines Praxissemesters war ich in der Abteilung „Quality Assurance & Installations“ (QA/I) am Standort Augsburg tätig. Die Abteilung übernimmt eine wichtige Rolle innerhalb des Unternehmens, da sie als Schnittstelle zwischen Hardwarefertigung, Softwareentwicklung und Qualitätssicherung fungiert. 
+
+
 Wie ist Ihre Abteilung in die Unternehmensstruktur integriert? Beschreiben Sie die Abteilung, in der Sie arbeiten, genauer. Teamgröße, Hierarchie, ...
 
 
@@ -160,4 +183,4 @@ Beachten Sie, dass auch in einem Praxisbericht alle verwendeten Quellen eindeuti
 
 *Beispiel:*
 
-Agile Ansätze in der Softwareentwicklung gehen zurück auf das Toyota Production System von Taiichi Ohno @ohnoToyota2009. Ein weit verbreitetes agiles Rahmenwerk ist Scrum. Der Scrum-Miterfinder Jeff Sutherland hat dazu ein Handbuch online veröffentlicht @sutherlandScrum2013.
+Agile Ansätze in der Softwareentwicklung gehen zurück auf das Toyota Production System von Taiichi Ohno @tuxwiki. Ein weit verbreitetes agiles Rahmenwerk ist Scrum. Der Scrum-Miterfinder Jeff Sutherland hat dazu ein Handbuch online veröffentlicht @eh.
