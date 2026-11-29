@@ -1,4 +1,4 @@
-// (C) Tristan Johannes Kundrat, 2026
+// (C) Muhammet Keser, 2026
 //
 // This template is based on hannes-thesis, available under:
 //   https://codeberg.org/joknoll/hannes-thesis
@@ -29,13 +29,13 @@
 //
 // /!\ This notice must NOT be removed.
 
-#let text-normal = 10pt
+#let text-normal = 12pt
 #let text-small = 9pt
-#let text-sub = 12pt
-#let text-subsub = 11pt
-#let text-big = 14pt
+#let text-sub = 15pt
+#let text-subsub = 13pt
+#let text-big = 18pt
 #let text-huge = 18pt
-#let text-title = 22pt
+#let text-title = 25pt
 
 // === Colors ===
 #let color-THAred = rgb(255, 3, 80)
@@ -121,7 +121,7 @@
   studienrichtung: "Technische Informatik (B.Engineering)",
   abgabedatum: "15.01.2027",
   pruefer: "Prof. Dr. Ulrich Hörmann",
-  ausbildungsstelle: "Tuxedo Computers GmbH)",
+  ausbildungsstelle: "Softwareentwicklung bei Tuxedo Computers GmbH",
   // Fonts
   font-heading: "libertinus serif",
   font-normal: "libertinus serif",
@@ -166,7 +166,7 @@
   show heading.where(level: 2): set text(size: text-sub)
   show heading.where(level: 3): set text(size: text-subsub)
 
-  set text(lang: lang, font: font-normal)
+  set text(lang: lang, font: font-normal, size: text-normal)
   set par(justify: true, leading: 0.8em, justification-limits: (
     spacing: (min: 66.67% + 0pt, max: 150% + 0pt),
     tracking: (min: -0.01em, max: 0.02em),

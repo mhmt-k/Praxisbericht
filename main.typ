@@ -69,30 +69,37 @@
 
 
 = Einleitung
-Am Anfang Ihres Berichtes geben Sie einen kurzen Überblick über die Eckdaten Ihres Praxissemesters. Das Einführungskapitel sollte zwischen eineinhalb und 3 Seiten umfassen. Beantworten Sie in diesem ersten Abschnitt folgende Fragen:
 
-- Name der Firma, Anschrift, Branche, Abteilung
-- Berichtszeitraum
-- Kurze Beschreibung Ihrer Hauptaufgaben
-- Galt es eine konkrete Fragestellung zu lösen?
-- Kurze Beschreibung Ihres Hauptprojektes
-- Welchen Beitrag haben Sie zur Lösung der Probleme geleistet?
-
-#pagebreak()
 
 == Motivation
 Im Rahmen des siebten Fachsemesters des Studiengangs Technische Informatik an der Technischen Hochschule Augsburg wurde das Pflichtpraktikum bei der TUXEDO Computers GmbH im Zeitraum vom 01.10.2026 bis voraussichtlich März 2026 absolviert. TUXEDO Computers mit Sitz in Augsburg ist auf die Entwicklung und Fertigung maßgeschneiderter, Linux-optimierter Notebooks und Desktop-PCs spezialisiert. Der Praxiseinsatz erfolgte in der Abteilung Quality Assurance & Installations (QA/I) mit Schwerpunkt auf der Softwareentwicklung. 
 
-Die zentrale Aufgabe der QA/I-Abteilung besteht darin, das zuverlässige Zusammenspiel von Hardware, Firmware und dem hauseigenen Betriebssystem TUXEDO OS sicherzustellen sowie Fertigungs- und Installationsprozesse abzusichern. Angesichts steigender Anforderungen an Qualität, Skalierbarkeit und Effizienz kommt der Automatisierung von Prüf- und Installationsprozessen eine besondere Bedeutung zu. Automatisierte Verfahren reduzieren Fehlerquellen, erhöhen die Reproduzierbarkeit von Testergebnissen und ermöglichen eine effiziente Qualitätssicherung in modernen Hardware-Manufakturen. 
+Die zentrale Aufgabe der QA/I-Abteilung besteht darin, das zuverlässige Zusammenspiel von Hardware, Firmware und dem hauseigenen Betriebssystem TUXEDO OS sicherzustellen sowie Fertigungs- und Installationsprozesse abzusichern. Angesichts steigender Anforderungen an Qualität, Skalierbarkeit und Effizienz kommt der Automatisierung von Prüf- und Installationsprozessen eine besondere Bedeutung zu. Automatisierte Tests reduzieren Fehlerquellen, erhöhen die Reproduzierbarkeit von Testergebnissen und ermöglichen eine effiziente Qualitätssicherung in modernen Hardware-Manufakturen. 
 
-Darüber hinaus gewinnen hardwarenahe Softwareentwicklung, Linux-basierte Systeme sowie Technologien wie das Unified Extensible Firmware Interface (UEFI), das Basic Input/Output System (BIOS) und Firmware zunehmend an Bedeutung. Sie bilden die Grundlage für die Kommunikation zwischen Hardware und Betriebssystem und spielen eine wesentliche Rolle für Stabilität, Sicherheit und Leistungsfähigkeit moderner Computersysteme. Die Entwicklung von Automatisierungslösungen in diesem Umfeld verbindet Kenntnisse aus den Bereichen Softwareentwicklung, Betriebssysteme und Rechnerarchitektur und stellt damit ein besonders relevantes Anwendungsfeld der Technischen Informatik dar.  
+Darüber hinaus gewinnen hardwarenahe Softwareentwicklung und Linux-basierte Systeme zunehmend an Bedeutung. Da sich identische Software auf verschiedenen Hardwarekonfigurationen, etwa bei Grafikkarten oder Speichermedien, unterschiedlich verhalten kann, ist systematisches Testen auf realen Geräten unverzichtbar. Die Entwicklung von Testautomatisierung in diesem Umfeld verbindet Kenntnisse aus den Bereichen Softwareentwicklung, Betriebssysteme und Rechnerarchitektur und stellt damit ein besonders relevantes Anwendungsfeld der Technischen Informatik dar.
 
-Vor diesem Hintergrund lag der Schwerpunkt des Praktikums auf der Konzeption und Entwicklung robuster Automatisierungsskripte für Installations-, Konfigurations- und Prüfprozesse. Die Tätigkeiten ermöglichten Einblicke in professionelle Entwicklungsabläufe sowie in den praktischen Umgang mit UEFI-Umgebungen, Debugging-Verfahren und internen Entwicklungswerkzeugen.
+Vor diesem Hintergrund lag der Schwerpunkt des Praktikums auf der Entwicklung und Erweiterung automatisierter Tests in der Test Automation Suite (TAS) der Abteilung. In der TAS werden Prüfungen in Python umgesetzt, manuell gestartet und die Ergebnisse direkt ausgewertet. Die TAS soll anschließend in openQA integriert werden, sodass künftig immer weniger manuell getestet werden muss. Neben der Entwicklung neuer Tests, z.B. zur Paketkontrolle und zum Vergleich von Festplattenlayouts, gehörten die Analyse und Reproduktion von Fehlern auf verschiedenen Testgeräten zu den Aufgaben. Zu Beginn des Praktikums stand außerdem die Einarbeitung in openQA, das zur automatisierten allseitigen Betriebssystemprüfung eingesetzt wird. Nachdem angefangen wurde die openQA-Umgebung von einem anderen Praktikanten auf dem Firmenserver aufgebaut zu werden, verlagerte sich mein Schwerpunkt auf die TAS. Die Tätigkeiten ermöglichten Einblicke in professionelle Entwicklungsabläufe sowie in den praktischen Umgang mit Git, Ticketsystemen und internen Entwicklungswerkzeugen.
 #pagebreak()
   
 == Projektziele und/oder Aufgabenbereiche
-Hier können Sie gerne variieren. Motivation der Firma. Welche Motivation hat die Firma diese Fragestellung zu bearbeiten? Warum ist es wichtig diese Probleme zu lösen oder entsprechende Software zu entwickeln?
+Ziel des Praktikums war es, die Testautomatisierung der Abteilung QA/I zu unterstützen und dabei die Arbeitsweise der Qualitätssicherung in der Praxis kennenzulernen. Im Mittelpunkt steht die Test Automation Suite (TAS), in der neue Prüfungen entwickelt, manuell gestartet und ihre Ergebnisse ausgewertet werden. Die TAS soll mittelfristig in openQA integriert werden, damit weniger manuell getestet werden muss.
 
+Die Aufgabenbereiche lassen sich in fünf Punkte gliedern:
+
+Einarbeitung in openQA: Zu Beginn standen die Einrichtung einer eigenen openQA-Umgebung, die Einarbeitung in die Teststruktur (inklusive Grundlagen in Perl) und die Dokumentation. Nachdem ein anderer Praktikant anfing die Umgebung auf dem Firmenserver aufzubauen, verlagerte sich der Schwerpunkt auf die TAS.
+
+Entwicklung von Tests in der TAS: Ein Test für SD-Karten wurde in Python entwickelt und zu einem allgemeinen Test für Speichermedien erweitert. Er wurde auf mehreren Geräten geprüft und dokumentiert. Zusätzlich wurden Paketprüfungen für unterschiedliche Versionen auf einem Gerät mit dem Motorcomm-Netzwerkchip durchgeführt. HIER VLLT NOCH WEITERE IN ZUKUNFT
+
+Analyse und Reproduktion von Fehlern: Dazu gehörten die falsche Auswahl der Grafikkarte bei Benchmarks und Hänger am Ende von Nvidia-Tests. Die Probleme wurden auf verschiedenen Testgeräten, falls möglich nachgestellt, Ursachen eingegrenzt, Lösungsansätze getestet und die Ergebnisse in Tickets dokumentiert. Auf Basis der Erkenntnisse entstand außerdem ein Test, der die Reihenfolge der Grafikkarten prüft.
+
+Kernel-Tests (SecKernel Testing): Neue Kernel-Versionen werden auf mehreren Testgeräten installiert und mithilfe der TAS halb manuell darauf geprüft, ob alle Funktionen weiterhin zuverlässig arbeiten.
+
+Planung neuer Prüfungen: Für neue Tests, etwa zur Kontrolle benötigter Pakete, zur Integrität des Paketsystems und zum Vergleich von Festplattenlayouts, wurden zuerst Anforderungen und Konzepte erarbeitet. Diese wurden von Kollegen geprüft, bevor die Umsetzung begann.
+
+Zusätzlich erfolgte die Teilnahme an Teammeetings und Workshops sowie die Beschäftigung mit internen Qualitätsstandards.
+//Hier können Sie gerne variieren. Motivation der Firma. Welche Motivation hat die Firma diese Fragestellung zu bearbeiten? Warum ist es wichtig diese Probleme zu lösen oder entsprechende Software zu entwickeln?
+
+#pagebreak()
 == Inhaltsangabe
 Schreiben zu jedem Kapitel mindestens zwei Sätze, um dem Leser einen schnellen Überblick zu verschaffen.
 
@@ -111,21 +118,27 @@ Das zentrale Geschäftsfeld des Unternehmens umfasst die Entwicklung und den Ver
 Neben der Hardwareentwicklung stellt die Softwareentwicklung einen weiteren wichtigen Bestandteil des Unternehmens dar. Dazu zählen unter anderem das hauseigene Betriebssystem „TUXEDO OS“, welches auf Ubuntu beziehungsweise Debian basiert, sowie verschiedene systemnahe Werkzeuge und Konfigurationsprogramme, beispielsweise das „TUXEDO Control Center“ @tuxwiki. Die Fertigung und Konfiguration der Geräte erfolgt überwiegend am Produktionsstandort in Leipzig. 
 
 // Geben Sie einen (kurzen) Überblick in #emph[eigenen] Worten über das Unternehmen. Auch wenn es sicher jede Menge an Informationen zum Unternehmen gibt, sollten Sie diese knapp zusammenfassen und eher auf entsprechende Quellen verweisen. Die Gestaltung der Abschnitte bleibt Ihnen überlassen. Vermeiden Sie jedoch große Organigramme oder Landkarten da sich deren Informationsgehalt in Grenzen hält. Der Umfang des Kapitels sollte insgesamt zwischen eineinhalb und zwei Seiten betragen.
-#pagebreak()
-Mögliche Fragestellungen sind:
+
+/*Mögliche Fragestellungen sind:
 HIER DIE FRAGEN
 - Welche Größe hat das Unternehmen?
 - Wie ist die Unternehmensstruktur?
 - Wo hat das Unternehmen Niederlassungen?
 - Seit wann gibt es das Unternehmen?
-- Welche Geschäftsfelder gibt es?
-
+- Welche Geschäftsfelder gibt es?*/
+#pagebreak()
 == Abteilungs-/Teamdaten
 Während meines Praxissemesters war ich in der Abteilung „Quality Assurance & Installations“ (QA/I) am Standort Augsburg tätig. Die Abteilung übernimmt eine wichtige Rolle innerhalb des Unternehmens, da sie als Schnittstelle zwischen Hardwarefertigung, Softwareentwicklung und Qualitätssicherung fungiert. 
 
+Zu den Hauptaufgaben der Abteilung gehört die Überprüfung der Stabilität und Kompatibilität verschiedener Hardware- und Softwarekomponenten innerhalb des Linux-Ökosystems. Bevor neue Notebook- oder Desktopmodelle für die Serienfertigung oder den Kundeneinsatz freigegeben werden, müssen diese umfangreich getestet und validiert werden. Dabei wird insbesondere geprüft, ob Komponenten wie BIOS-/UEFI-Firmware, Mainboards, Eingabegeräte oder weitere Peripherie fehlerfrei mit den vorgesehenen Linux-Systemen zusammenarbeiten. 
 
-Wie ist Ihre Abteilung in die Unternehmensstruktur integriert? Beschreiben Sie die Abteilung, in der Sie arbeiten, genauer. Teamgröße, Hierarchie, ...
+Die Arbeitsweise innerhalb der Abteilung ist durch eine vergleichsweise flache Hierarchie sowie eine enge Zusammenarbeit zwischen den verschiedenen technischen Bereichen geprägt. Regelmäßige Abstimmungen und ein direkter Austausch zwischen Testern, Entwicklern und weiteren Fachbereichen ermöglichen eine effiziente Bearbeitung technischer Probleme. Bei komplexeren Fragestellungen erfolgt die Zusammenarbeit häufig abteilungsübergreifend. 
 
+Im Rahmen meines Praktikums arbeitete ich eng mit Mitarbeitern aus den Bereichen Qualitätssicherung und Softwareentwicklung zusammen. Dabei war ich unter anderem an der Entwicklung und Evaluierung verschiedener Automatisierungslösungen beteiligt. Hierzu zählten beispielsweise Python-basierte Tests für Hardwarekomponenten wie Speichermedien und Grafikkarten innerhalb der Test Automation Suite sowie Kernel-Tests auf verschiedenen Testgeräten. Die Abstimmung im Team erfolgte entweder durch direktes Fragen, über ein Ticketsystem, sowie in regelmäßigen Meetings. Planungen für neue Prüfungen wurden vor der Umsetzung von Kollegen geprüft.
+
+Durch die direkte Einbindung in die Arbeitsabläufe der QA/I-Abteilung erhielt ich Einblicke in professionelle Entwicklungs- und Testprozesse im Bereich Linux- und Firmwareintegration. Gleichzeitig konnte ich eigene technische Lösungen entwickeln und diese gemeinsam mit den beteiligten Fachkollegen analysieren, verbessern und in bestehende Arbeitsabläufe integrieren. 
+//Wie ist Ihre Abteilung in die Unternehmensstruktur integriert? Beschreiben Sie die Abteilung, in der Sie arbeiten, genauer. Teamgröße, Hierarchie, ...
+#pagebreak()
 
 = Projekt -- Projektname
 Um was geht es im Projekt? Beschreiben Sie das Projekt allEine detaillierte Beschreibung soll in den nachfolgenden Abschnitten folgen. Der Gesamtumfang des Kapitels sollte zwischen 8 und 12 Seiten betragen. Falls Sie an mehreren Projekten beteiligt sind, können Sie ein Projekt genauer beschreiben und die anderen nur kurz erwähnen.gemein in ungefähr zehn Sätzen. 
