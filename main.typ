@@ -141,8 +141,6 @@ Durch die direkte Einbindung in die Arbeitsabläufe der QA/I-Abteilung erhielt i
 #pagebreak()
 
 = Projekt -- Testautomatisierung mit openQA
-Um was geht es im Projekt? Beschreiben Sie das Projekt all Eine detaillierte Beschreibung soll in den nachfolgenden Abschnitten folgen. Der Gesamtumfang des Kapitels sollte zwischen 8 und 12 Seiten betragen. Falls Sie an mehreren Projekten beteiligt sind, können Sie ein Projekt genauer beschreiben und die anderen nur kurz erwähnen. gemein in ungefähr zehn Sätzen. 
-
 == Projektbeschreibung
 openQA ist ein Werkzeug zur automatisierten Prüfung des gesamten Installationsprozesses eines Betriebssystems. openQA ermöglicht es, den kompletten Installationsvorgang zu testen. Bei TUXEDO Computers soll openQA langfristig eingesetzt werden, um Installation und Einrichtung von TUXEDO OS automatisiert zu prüfen. Auch die Test Automation Suite (TAS) soll später darin integriert werden.
 
@@ -184,7 +182,7 @@ Die Dokumentation wurde laufend ergänzt.
 - *Recherche:* Untersuchung, welche Projekte openQA nutzen und wie diese es betreiben. Die Seite von openSUSE fasst dies gut zusammen.
 
 Nachdem ein anderer Praktikant die Umgebung auf dem Firmenserver aufgebaut hatte, verlagerte sich der Schwerpunkt auf die TAS (siehe Kapitel ...).
-
+#pagebreak()
 == Ergebnisse
 - Eine lauffähige openQA-Umgebung wurde eingerichtet und ein erster Test erfolgreich ausgeführt.
 - Die Struktur der openQA-Tests wurde verstanden und weiter dokumentiert.
