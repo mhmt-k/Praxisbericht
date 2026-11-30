@@ -140,45 +140,56 @@ Durch die direkte Einbindung in die Arbeitsabläufe der QA/I-Abteilung erhielt i
 //Wie ist Ihre Abteilung in die Unternehmensstruktur integriert? Beschreiben Sie die Abteilung, in der Sie arbeiten, genauer. Teamgröße, Hierarchie, ...
 #pagebreak()
 
-= Projekt -- Projektname
-Um was geht es im Projekt? Beschreiben Sie das Projekt allEine detaillierte Beschreibung soll in den nachfolgenden Abschnitten folgen. Der Gesamtumfang des Kapitels sollte zwischen 8 und 12 Seiten betragen. Falls Sie an mehreren Projekten beteiligt sind, können Sie ein Projekt genauer beschreiben und die anderen nur kurz erwähnen.gemein in ungefähr zehn Sätzen. 
+= Projekt -- Testautomatisierung mit openQA
+Um was geht es im Projekt? Beschreiben Sie das Projekt all Eine detaillierte Beschreibung soll in den nachfolgenden Abschnitten folgen. Der Gesamtumfang des Kapitels sollte zwischen 8 und 12 Seiten betragen. Falls Sie an mehreren Projekten beteiligt sind, können Sie ein Projekt genauer beschreiben und die anderen nur kurz erwähnen. gemein in ungefähr zehn Sätzen. 
 
 == Projektbeschreibung
-Mögliche Punkte:
+openQA ist ein Werkzeug zur automatisierten Prüfung des gesamten Installationsprozesses eines Betriebssystems. openQA ermöglicht es, den kompletten Installationsvorgang zu testen. Bei TUXEDO Computers soll openQA langfristig eingesetzt werden, um Installation und Einrichtung von TUXEDO OS automatisiert zu prüfen. Auch die Test Automation Suite (TAS) soll später darin integriert werden.
 
-- Rahmendaten (Zeitraum, Mitarbeiter, Zuarbeiten, Meilensteine)
-- Welche Fragenstellungen gibt es?
-- Wie viele Personen/Teams sind beteiligt?
-- Was ist die Motivation das Problem zu lösen?
-- Wo soll die Lösung eingesetzt werden?
+Die Aufgabe im Praktikum bestand darin, sich in openQA einzuarbeiten, eine eigene Testumgebung aufzusetzen und erste Tests zu erstellen. Ein weiteres Ziel war, nach der Installation an einem Checkpoint weitere Tests ausführen zu können, ohne die Installation jedes Mal erneut durchlaufen zu müssen. Das Projekt wurde gemeinsam mit einem weiteren Praktikanten bearbeitet.
 
 == Grundlagen
-Stellen Sie in diesem Abschnitt notwendige Grundlagen vor, sofern diese für Ihre Arbeit von Relevanz sind.
+Die folgende Beschreibung stützt sich auf die offizielle openQA-Dokumentation. @openQAdoc
 
+*Architektur:* Worker holen die benötigten Daten und Eingabedateien von openQA und führen damit os-autoinst aus, das die eigentlichen Tests ausführt. Die Webanwendung verteilt die Testaufträge auf die Worker. Ein Host kann mehrere Worker betreiben. Die Tests selbst werden in Perl geschrieben.
+
+*Needles:* Ein zentraler Mechanismus ist die Prüfung des "Bildschirms" der virtuellen Maschine. Dabei wird der Bildschirminhalt per unscharfem Bildvergleich mit sogenannten Needles abgeglichen. Eine Needle beschreibt, welche Elemente gesucht werden, und trägt Tags, anhand derer entschieden wird, welche Needles gerade verwendet werden. So erkennt openQA zum Beispiel, ob ein bestimmter Installationsdialog angezeigt wird.
+
+*Testergebnisse:* Ein Test kann erfolgreich sein, fehlschlagen oder mit einem bekannten, unkritischen Problem als "softfailed" enden. Soft-Fehler entstehen zum Beispiel, wenn Workaround-Needles verwendet oder Probleme explizit als bekannt markiert wurden.
+//Stellen Sie in diesem Abschnitt notwendige Grundlagen vor, sofern diese für Ihre Arbeit von Relevanz sind.
+#pagebreak()
 == Arbeitsablauf
-Mögliche Punkte:
-- Welche Arbeitsschritte gibt es?
-- Wie sind die Arbeitsschritte organisiert?
-- An welchen Arbeitsschritten haben Sie mitgewirkt?
-Der Überblick kann in einer Tabelle/Matrix erfolgen.
+Die Arbeit an openQA verlief in folgenden Schritten:
+
+1. *Einarbeitung:* Zuerst wurde erklärt, wie die openQA-Umgebung grundsätzlich funktioniert, und anderen Praktikanten bei der Arbeit zugeschaut.
+2. *Einrichtung:* Die eigene Umgebung wurde aufgesetzt. Der erste Versuch gelang nicht, danach wurde mit einem bestehenden Server gearbeitet. [prüfen: "VirtualBox-Versuch" erwähnen?]
+3. *Erster Test:* Mit der eingerichteten Umgebung wurde ein erster vollständiger Test durchgeführt.
+4. *Teststruktur:* Nach einer Einarbeitung in Perl wurden die main-Datei und die Testdateien analysiert.
+5. *Checkpoint-Aufgabe:* Es wurde untersucht, wie Tests ab einem Checkpoint nach der Installation gestartet werden können. Dazu wurden Disk-Images und Snapshots verwendet.
+6. *Recherche:* Zusätzlich wurde untersucht, welche anderen Projekte openQA einsetzen.
+
+Die Dokumentation wurde laufend ergänzt.
+//Mögliche Punkte:
+//- Welche Arbeitsschritte gibt es?
+//- Wie sind die Arbeitsschritte organisiert?
+//- An welchen Arbeitsschritten haben Sie mitgewirkt?
+//Der Überblick kann in einer Tabelle/Matrix erfolgen.
 
 == Eigene Arbeitspakete/Tätigkeiten
-Dies sollte den Schwerpunkt des Berichts bilden. Beispielsweise kann hier enthalten sein:
+- *Einrichtung der Umgebung:* Aufsetzen einer openQA-Umgebung, zunächst mit einem Server von anderen Praktikanten.
+- *Einarbeitung in Perl:* Grundlagen, um die Teststruktur und die main-Datei zu verstehen.
+- *Erster Test:* Durchführen eines vollständigen Tests.
+- *Checkpoint-Tests:* Versuche, Tests ab einem Checkpoint nach der Installation zu starten, mithilfe von Snapshots. Dabei zeigte sich, dass sich das System nicht wie in der Dokumentation beschrieben verhielt.
+- *Dokumentation:* Ergänzung der internen Dokumentation um Disk-Images und Snapshots sowie um die Struktur anderer openQA-Systeme.
+- *Recherche:* Untersuchung, welche Projekte openQA nutzen und wie diese es betreiben. Die Seite von openSUSE fasst dies gut zusammen.
 
-- Beschreibung der konkreten Problem-/Fragestellung
-- Vorgehensweise
-- Entwurf/Architektur
-- Screenshots
-- Angewandte Verfahren
-- Grafiken
-- Eventuell prägnante, kurze Codebeispiele
+Nachdem ein anderer Praktikant die Umgebung auf dem Firmenserver aufgebaut hatte, verlagerte sich der Schwerpunkt auf die TAS (siehe Kapitel ...).
 
 == Ergebnisse
-Sofern es nicht bereits aus dem vorigen Abschnitt hervorgeht, schildern Sie hier die Ergebnisse Ihrer Arbeit.
-```Markdown
-Codebeispiele können so eingebettet werden.
-```
-Auch Misserfolge können genannt werden, wenn sie Erfahrungen gebracht haben.
+- Eine lauffähige openQA-Umgebung wurde eingerichtet und ein erster Test erfolgreich ausgeführt.
+- Die Struktur der openQA-Tests wurde verstanden und weiter dokumentiert.
+- Die Dokumentation zu Disk-Images, Snapshots und bestehenden openQA-Systemen wurde erweitert.
+- Die Checkpoint-Aufgabe konnte mit dem Snapshot-Ansatz nicht wie vorgesehen umgesetzt werden, weil das System von der Dokumentation abwich.
 
 
 = Persönliche Stellungnahme
