@@ -144,14 +144,14 @@ Durch die direkte Einbindung in die Arbeitsabläufe der QA/I-Abteilung erhielt i
 == Projektbeschreibung
 openQA ist ein Werkzeug zur automatisierten Prüfung des gesamten Installationsprozesses eines Betriebssystems. openQA ermöglicht es, den kompletten Installationsvorgang zu testen. Bei TUXEDO Computers soll openQA langfristig eingesetzt werden, um Installation und Einrichtung von TUXEDO OS automatisiert zu prüfen. Auch die Test Automation Suite (TAS) soll später darin integriert werden.
 
-Die Aufgabe im Praktikum bestand darin, sich in openQA einzuarbeiten, eine eigene Testumgebung aufzusetzen und erste Tests zu erstellen. Ein weiteres Ziel war, nach der Installation an einem Checkpoint weitere Tests ausführen zu können, ohne die Installation jedes Mal erneut durchlaufen zu müssen. Das Projekt wurde gemeinsam mit einem weiteren Praktikanten bearbeitet.
+Die Aufgabe im Praktikum bestand darin, sich in openQA einzuarbeiten, eine eigene Testumgebung aufzusetzen und erste Tests durchzuführen. Ein weiteres Ziel war, nach der Installation an einem Checkpoint weitere Tests ausführen zu können, ohne die Installation jedes Mal erneut durchlaufen zu müssen. Das Projekt wurde gemeinsam mit einem weiteren Praktikanten bearbeitet.
 
 == Grundlagen
 Die folgende Beschreibung stützt sich auf die offizielle openQA-Dokumentation. @openQAdoc
 
-*Architektur:* Worker holen die benötigten Daten und Eingabedateien von openQA und führen damit os-autoinst aus, das die eigentlichen Tests ausführt. Die Webanwendung verteilt die Testaufträge auf die Worker. Ein Host kann mehrere Worker betreiben. Die Tests selbst werden in Perl geschrieben.
+*Architektur:* Worker holen die benötigten Daten und Eingabedateien von openQA und führen damit os-autoinst aus, das die eigentlichen Tests ausführt. Die Webanwendung/Server verteilt die Testaufträge auf die Worker. Ein Host kann mehrere Worker betreiben. Die Tests selbst werden in Perl geschrieben. Zusätzlich gibt es Unterstützung für Python über das Perl-Modul Inline::Python. Ob im Unternehmen künftig Perl oder Python als Testsprache verwendet wird, ist noch nicht entschieden. [ERGÄNZUNG]
 
-*Needles:* Ein zentraler Mechanismus ist die Prüfung des "Bildschirms" der virtuellen Maschine. Dabei wird der Bildschirminhalt per unscharfem Bildvergleich mit sogenannten Needles abgeglichen. Eine Needle beschreibt, welche Elemente gesucht werden, und trägt Tags, anhand derer entschieden wird, welche Needles gerade verwendet werden. So erkennt openQA zum Beispiel, ob ein bestimmter Installationsdialog angezeigt wird.
+*Needles:* Ein zentraler Mechanismus ist die Prüfung des "Bildschirms" der virtuellen Maschine. Dabei wird der Bildschirminhalt per unscharfem prozentualem Bildvergleich mit sogenannten Needles abgeglichen. Eine Needle beschreibt, welche Elemente gesucht werden, und trägt Tags, anhand derer entschieden wird, welche Needles gerade verwendet werden. So erkennt openQA zum Beispiel, ob ein bestimmter Installationsdialog angezeigt wird und kann mit konkreten Positionsangaben klicken oder auf einem bestimmten Feld schreiben.
 
 *Testergebnisse:* Ein Test kann erfolgreich sein, fehlschlagen oder mit einem bekannten, unkritischen Problem als "softfailed" enden. Soft-Fehler entstehen zum Beispiel, wenn Workaround-Needles verwendet oder Probleme explizit als bekannt markiert wurden.
 //Stellen Sie in diesem Abschnitt notwendige Grundlagen vor, sofern diese für Ihre Arbeit von Relevanz sind.
@@ -160,13 +160,13 @@ Die folgende Beschreibung stützt sich auf die offizielle openQA-Dokumentation. 
 Die Arbeit an openQA verlief in folgenden Schritten:
 
 1. *Einarbeitung:* Zuerst wurde erklärt, wie die openQA-Umgebung grundsätzlich funktioniert, und anderen Praktikanten bei der Arbeit zugeschaut.
-2. *Einrichtung:* Die eigene Umgebung wurde aufgesetzt. Der erste Versuch gelang nicht, danach wurde mit einem bestehenden Server gearbeitet. [prüfen: "VirtualBox-Versuch" erwähnen?]
-3. *Erster Test:* Mit der eingerichteten Umgebung wurde ein erster vollständiger Test durchgeführt.
-4. *Teststruktur:* Nach einer Einarbeitung in Perl wurden die main-Datei und die Testdateien analysiert.
-5. *Checkpoint-Aufgabe:* Es wurde untersucht, wie Tests ab einem Checkpoint nach der Installation gestartet werden können. Dazu wurden Disk-Images und Snapshots verwendet.
+2. *Einrichtung:* Die eigene openQA-Umgebung wurde aufgesetzt. Dabei traten zunächst Probleme auf, die Einrichtung konnte anschließend aber erfolgreich abgeschlossen werden. Der openQA-Server selbst lief auf einer virtuellen Maschine eines anderen Praktikanten.
+3. *Erster Test:* Mit der eingerichteten Umgebung wurde ein erster vollständiger, jedoch abbkopierter, Test  durchgeführt.
+4. *Teststruktur:* Nach einer kurzen Einarbeitung in Perl wurden die main-Datei und die Testdateien analysiert.
+5. *Checkpoint-Aufgabe:* Es wurde untersucht, wie Tests ab einem Checkpoint, nach der Installation gestartet werden können. Dazu wurden Disk-Images und Snapshots verwendet.
 6. *Recherche:* Zusätzlich wurde untersucht, welche anderen Projekte openQA einsetzen.
 
-Die Dokumentation wurde laufend ergänzt.
+Die Dokumentation wurde laufend etwas ergänzt.
 //Mögliche Punkte:
 //- Welche Arbeitsschritte gibt es?
 //- Wie sind die Arbeitsschritte organisiert?
@@ -175,20 +175,35 @@ Die Dokumentation wurde laufend ergänzt.
 
 == Eigene Arbeitspakete/Tätigkeiten
 - *Einrichtung der Umgebung:* Aufsetzen einer openQA-Umgebung, zunächst mit einem Server von anderen Praktikanten.
-- *Einarbeitung in Perl:* Grundlagen, um die Teststruktur und die main-Datei zu verstehen.
+- *Kurze Einarbeitung in Perl:* Grundlagen, um die Teststruktur und die main-Datei zu verstehen.
 - *Erster Test:* Durchführen eines vollständigen Tests.
 - *Checkpoint-Tests:* Versuche, Tests ab einem Checkpoint nach der Installation zu starten, mithilfe von Snapshots. Dabei zeigte sich, dass sich das System nicht wie in der Dokumentation beschrieben verhielt.
 - *Dokumentation:* Ergänzung der internen Dokumentation um Disk-Images und Snapshots sowie um die Struktur anderer openQA-Systeme.
-- *Recherche:* Untersuchung, welche Projekte openQA nutzen und wie diese es betreiben. Die Seite von openSUSE fasst dies gut zusammen.
+- *Recherche:* Untersuchung, welche Projekte openQA nutzen und wie diese es betreiben. Die Seite von openSUSE fasste dies gut zusammen.
 
-Nachdem ein anderer Praktikant die Umgebung auf dem Firmenserver aufgebaut hatte, verlagerte sich der Schwerpunkt auf die TAS (siehe Kapitel ...).
+Nachdem ein anderer Praktikant anfing die Umgebung auf dem Firmenserver aufzubauen, statt auf einer nicht allzu vertrauenswürdigen Virtuellen Maschine, verlagerte sich der Schwerpunkt des Praktikum  auf die "TAS" (siehe Kapitel "Projekt -- Test Automation Suite").
 #pagebreak()
 == Ergebnisse
 - Eine lauffähige openQA-Umgebung wurde eingerichtet und ein erster Test erfolgreich ausgeführt.
 - Die Struktur der openQA-Tests wurde verstanden und weiter dokumentiert.
-- Die Dokumentation zu Disk-Images, Snapshots und bestehenden openQA-Systemen wurde erweitert.
-- Die Checkpoint-Aufgabe konnte mit dem Snapshot-Ansatz nicht wie vorgesehen umgesetzt werden, weil das System von der Dokumentation abwich.
+- Die Checkpoint-Aufgabe konnte mit dem Snapshot-Ansatz nicht wie vorgesehen umgesetzt werden, da sich das System anders verhielt als in der Dokumentation beschrieben. Über einen Parameter kann festgelegt werden, dass bestimmte Inhalte nach einem Testlauf nicht gelöscht werden, wodurch das Verzeichnis mit den Snapshots erhalten blieb. Anhand der darin enthaltenen Daten stufte openQA den Test jedoch als bereits durchgeführt ein, sodass er nicht erneut ab diesem Punkt gestartet werden konnte.
+- Die Dokumentation zu bestehenden openQA-Systemen wurde angesetzt.
+#pagebreak()
 
+
+= Projekt -- Test Automation Suite (TAS)
+== Projektbeschreibung
+Die Test Automation Suite (TAS) ist das interne Testframework der Abteilung QA/I. Mit ihr werden Hardware- und Systemprüfungen auf Testgeräten automatisiert ausgeführt, etwa für Speichermedien, Grafikkarten oder installierte Pakete. Die Tests werden in der TAS manuell gestartet, die Ergebnisse können anschließend direkt ausgewertet werden. Mittelfristig soll die TAS in openQA integriert werden, damit immer weniger manuell getestet werden muss.
+
+Da der Aufbau von openQA auf dem Firmenserver von einem anderen Praktikanten übernommen wurde und noch andauert, bildete die Arbeit an der TAS den Schwerpunkt des Praktikums.
+
+== Grundlagen
+
+== Arbeitsablauf
+
+== Eigene Arbeitspakete und Tätigkeiten
+
+== Ergebnisse
 
 = Persönliche Stellungnahme
 Der Gesamtumfang des Kapitels sollte zwischen ein bis zwei Seiten betragen.
