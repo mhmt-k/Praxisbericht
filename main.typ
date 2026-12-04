@@ -55,8 +55,8 @@
   ),
   logo: image("assets/Technische_Hochschule_Augsburg_2025_logo.svg"),
   outlines: (
-    outline(title: [Abbildungsverzeichnis], target: figure.where(kind: image)),
-    outline(title: [Tabellenverzeichnis], target: figure.where(kind: table)),
+    //outline(title: [Abbildungsverzeichnis], target: figure.where(kind: image)),
+    //outline(title: [Tabellenverzeichnis], target: figure.where(kind: table)),
   ),
   bibliography: bibliography("refs.bib", title: "Literaturverzeichnis", style: "ieee"),
   toc: outline(),
@@ -206,7 +206,10 @@ Das System basiert auf folgenden Grundlagen:
 - *Benchmarks:* Diese sammeln Leistungsdaten einer Hardwarekomponente. Benchmarks sollten immer erfolgreich sein, solange die zu testende Hardware vorhanden ist und die nötigen Treiber installiert sind. Daher werden Benchmarks immer erst nach den Checks durchgeführt.
 - *Dependencies:* Einige Checks und Benchmarks setzen zusätzliche Software, Tools, Packete voraus.
 
-Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) und oder Misserfolg. Ebenso können Messdate (harvest_data) mitgegeben werden. Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiter arbeiten zu können.
+*Ergebnisse:* Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) und oder Misserfolg. Ebenso können Messdate (harvest_data) mitgegeben werden.
+*Shell Befehle:* Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiter arbeiten zu können.
+*Qualitätssicherung:* Eine Pipeline überprüft automatisch extra den , unter anderem die Formatierung. Neuer Code wird +ber Branches und Merge Requests eingebracht.
+
 == Arbeitsablauf
 
 == Eigene Arbeitspakete und Tätigkeiten
@@ -214,18 +217,18 @@ Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) und oder Misserfol
 == Ergebnisse
 
 = Persönliche Stellungnahme
-Der Gesamtumfang des Kapitels sollte zwischen ein bis zwei Seiten betragen.
+//Der Gesamtumfang des Kapitels sollte zwischen ein bis zwei Seiten betragen.
 
-- Wie sieht Ihr Arbeitsalltag aus?
-- Was hat Ihnen gefallen?
-- Haben Sie Verbesserungsvorschläge?
-- Was haben Sie fachlich gelernt?
-- Wo haben Sie sich persönlich weiterentwickelt?
+//- Wie sieht Ihr Arbeitsalltag aus?
+//- Was hat Ihnen gefallen?
+//- Haben Sie Verbesserungsvorschläge?
+//- Was haben Sie fachlich gelernt?
+//- Wo haben Sie sich persönlich weiterentwickelt?
 
 
 = Zitieren
-Beachten Sie, dass auch in einem Praxisbericht alle verwendeten Quellen eindeutig gekennzeichnet sein müssen. Insbesondere müssen Sie auch Bildquellen angeben (sofern Sie die Bilder nicht selbst aufgenommen/erstellt haben). Ebenso muss die Verwendung von Inhalten aus Firmenpräsentationen angegeben werden. Der Bezug der Textstelle zur Quelle muss eindeutig sein. Bei der Verwendung von Webseiten als Quellen achten Sie beim Zitieren auf eine Angabe der URL mit Abrufdatum und ergänzen Sie die Quelle falls möglich mit Autor und Titel.
+//Beachten Sie, dass auch in einem Praxisbericht alle verwendeten Quellen eindeutig gekennzeichnet sein müssen. Insbesondere müssen Sie auch Bildquellen angeben (sofern Sie die Bilder nicht selbst aufgenommen/erstellt haben). Ebenso muss die Verwendung von Inhalten aus Firmenpräsentationen angegeben werden. Der Bezug der Textstelle zur Quelle muss eindeutig sein. Bei der Verwendung von Webseiten als Quellen achten Sie beim Zitieren auf eine Angabe der URL mit Abrufdatum und ergänzen Sie die Quelle falls möglich mit Autor und Titel.
 
-*Beispiel:*
+//*Beispiel:*
 
-Agile Ansätze in der Softwareentwicklung gehen zurück auf das Toyota Production System von Taiichi Ohno @tuxwiki. Ein weit verbreitetes agiles Rahmenwerk ist Scrum. Der Scrum-Miterfinder Jeff Sutherland hat dazu ein Handbuch online veröffentlicht @eh.
+//Agile Ansätze in der Softwareentwicklung gehen zurück auf das Toyota Production System von Taiichi Ohno @tuxwiki. Ein weit verbreitetes agiles Rahmenwerk ist Scrum. Der Scrum-Miterfinder Jeff Sutherland hat dazu ein Handbuch online veröffentlicht @eh.
