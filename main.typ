@@ -193,12 +193,20 @@ Nachdem ein anderer Praktikant anfing die Umgebung auf dem Firmenserver aufzubau
 
 = Projekt -- Test Automation Suite (TAS)
 == Projektbeschreibung
-Die Test Automation Suite (TAS) ist das interne Testframework der Abteilung QA/I. Mit ihr werden Hardware- und Systemprüfungen auf Testgeräten automatisiert ausgeführt, etwa für Speichermedien, Grafikkarten oder installierte Pakete. Die Tests werden in der TAS manuell gestartet, die Ergebnisse können anschließend direkt ausgewertet werden. Mittelfristig soll die TAS in openQA integriert werden, damit immer weniger manuell getestet werden muss.
+Die Test Automation Suite (TAS) ist das interne Testframework der Abteilung QA/I. Mit ihr werden Hardware- und Systemprüfungen auf Testgeräten automatisiert ausgeführt, etwa für Speichermedien, Grafikkarten, installierte Pakete oder generelle Funktionstests nach einem Kernelupdate. Die Tests werden in der TAS manuell gestartet, die Ergebnisse können anschließend direkt ausgewertet werden. Mittelfristig soll die TAS in openQA integriert werden, damit immer weniger manuell getestet werden muss.
 
 Da der Aufbau von openQA auf dem Firmenserver von einem anderen Praktikanten übernommen wurde und noch andauert, bildete die Arbeit an der TAS den Schwerpunkt des Praktikums.
 
 == Grundlagen
+Das System basiert auf folgenden Grundlagen:
 
+- *Testprozeduren (Procedures):* Bildet mehrstufigen Testablauf ab, wo üblicherweise mehrere Checks und Benchmarks hintereinander ausgeführt und am Schluss ein Testreport erstellt wird.
+- *Checks:* Prüfen eines bestimmten Funktions des Geräts und geben dabei Testergebnisse aus.
+- *Collects:* Sammeln spezifische Informationen über Zustände oder Bauteile eines Systems ab. Diese sollten immer erfolgreich sein und können getrennt von allem immer aufgerufen werden.
+- *Benchmarks:* Diese sammeln Leistungsdaten einer Hardwarekomponente. Benchmarks sollten immer erfolgreich sein, solange die zu testende Hardware vorhanden ist und die nötigen Treiber installiert sind. Daher werden Benchmarks immer erst nach den Checks durchgeführt.
+- *Dependencies:* Einige Checks und Benchmarks setzen zusätzliche Software, Tools, Packete voraus.
+
+Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) und oder Misserfolg. Ebenso können Messdate (harvest_data) mitgegeben werden. Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiter arbeiten zu können.
 == Arbeitsablauf
 
 == Eigene Arbeitspakete und Tätigkeiten
