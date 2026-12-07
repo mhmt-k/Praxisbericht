@@ -55,8 +55,8 @@
   ),
   logo: image("assets/Technische_Hochschule_Augsburg_2025_logo.svg"),
   outlines: (
-    outline(title: [Abbildungsverzeichnis], target: figure.where(kind: image)),
-    outline(title: [Tabellenverzeichnis], target: figure.where(kind: table)),
+    //outline(title: [Abbildungsverzeichnis], target: figure.where(kind: image)),
+    //outline(title: [Tabellenverzeichnis], target: figure.where(kind: table)),
   ),
   bibliography: bibliography("refs.bib", title: "Literaturverzeichnis", style: "ieee"),
   toc: outline(),
@@ -206,8 +206,56 @@ Das System basiert auf folgenden Grundlagen:
 - *Benchmarks:* Diese sammeln Leistungsdaten einer Hardwarekomponente. Benchmarks sollten immer erfolgreich sein, solange die zu testende Hardware vorhanden ist und die nötigen Treiber installiert sind. Daher werden Benchmarks immer erst nach den Checks durchgeführt.
 - *Dependencies:* Einige Checks und Benchmarks setzen zusätzliche Software, Tools, Packete voraus.
 
-Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) und oder Misserfolg. Ebenso können Messdate (harvest_data) mitgegeben werden. Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiter arbeiten zu können.
+Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) oder Misserfolg. Ebenso können Messdaten (harvest_data) mitgegeben werden. Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiter arbeiten zu können.
+#pagebreak()
 == Arbeitsablauf
+Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
+
+(Falls es noch nicht existiert, wird erst das Implementierungticket basierend auf dem Konzeptticket erstellt. Falls dies nicht der Fall ist, wird ab Punkt 4. angefangen)
+
++ *Konzeptticket:* Es wurde vorher vom Vorgesetzten ein Konzept eines bestimmten Test erstellt mit der Beschreibung der grundlegenden Funktionen des Tests.
+
++ *Recherche:* Basierend auf dem Konzeptticket wird darüber recherchiert was genutzt werden könnte, um diesen Test auszuführen. Dabei stellt man sich die Fragen:
+
+  - Welche Terminal Commands (Bash) wären passend für den Ablauf des Tests und wie sollen diese ungefähr benutzt werden?
+  - Welche eventuell nutzbaren extra Tools könnte man zur Verfügung stellen und wie sollen diese ungefähr benutzt werden?
+  - Stellt die aktuelle Version der TAS schon bestimmte Funktionen bereit, die bei diesem Test genutzt werden könnten und wie?
+  - Decken sich die letzten Punkte eventuell in ihren Funktion schon ab?
+
++ *Implementierungsticket erstellen*: Dies kann während des letzten Punktes schon begonnen sein. Das Ticket wird nach diesem Template gründlich beschrieben:
+
+  + *Beschreibung des Tests:*
+    - Was ist das Problem, das mit der neuen Funktion gelöst werden soll?
+    - In welchem Kontext soll die Funktion genutzt werden?
+  + *Zustandsanalyse:*
+    - Wie wird manuell getestet?
+    - Was gibt es an bestehenden skripten?
+  + *Anforderungsanalyse:*
+    - Was muss die TAS / die Funktion bereitstellen?
+    - Was kann die TAS nicht bereitstellen und warum? ("Einschränkungen")
+  + *Implementierungsplanung:*
+    - Wie sollte die Implementierung der Funktion grob aussehen?
+    - Welche externen Abhängigkeiten sind relevant?
+  + *Integrationsplanung:*
+    - Welche neuen CheckX, BenchmarkX oder TestX werden benötigt?
+    - Falls mehrere Steps, wie sehen diese aus?
+    - Wie sieht die Ausgabe (StepResult) aus?
+    - Bei CheckX und BenchmarkX: Teil von welchen TestX?
+    - Bei TestX: Welche CheckX und BenchmarkX und welche existieren, welche noch nicht?
+  + *Testplanung:*
+    - Was kann mit Unit-Tests abgedeckt werden?
+    - Welche möglichen Problemfälle müssen getestet werden?
+    - Welche Hardware wird zum Testen benötigt?
+  + *Dokumentationsplanung:*
+    - Was muss im Nutzerhandbuch dokumentiert werden?
+    - Notwendige Vorbereitung seitens Testergebnisse
+    - Ablauf des Tests
+    - Einschränkungen des Tests
+  + *Definition of Done*:
+    - Punkte bestimmen, die im Implementierungsticket abgehackt werden können
+  Eine andere befügte Person genehmigt dem merge dieses Plantickets nach EWGIEWGJIWEGNJEIWIPGWENMPG
+
++ *Implementierung durchführen:* Das Implementierungsticket wird hierbei komplett durchgearbeitet / programmiert
 
 == Eigene Arbeitspakete und Tätigkeiten
 
