@@ -253,7 +253,7 @@ Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
     - Einschränkungen des Tests
   + *Definition of Done*:
     - Punkte bestimmen, die im Implementierungsticket abgehackt werden können
-  Eine andere befügte Person genehmigt dem merge dieses Plantickets nach EWGIEWGJIWEGNJEIWIPGWENMPG
+  Eine andere befugte Person genehmigt dem merge-request dieses Plantickets nach dem Review und Ergänzungen/Korrekturen vom Bearbeiter.
 
 + *Implementierung durchführen:* Das Implementierungsticket wird hierbei komplett durchgearbeitet / programmiert
 
