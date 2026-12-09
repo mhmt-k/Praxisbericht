@@ -42,6 +42,8 @@
 #show link: set text(fill: color-THAred)
 #show ref: set text(fill: color-THAred)
 
+#image("assets/Deckblatt-fuer-den-Praxisbericht-template.pdf", width: 100%, height: 100%, fit:"cover")
+
 #show: report.with(
   title: "Praxisseminar",
   subtitle: "Praxisbericht",
