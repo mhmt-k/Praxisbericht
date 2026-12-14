@@ -82,7 +82,7 @@ Darüber hinaus gewinnen hardwarenahe Softwareentwicklung und Linux-basierte Sys
 
 Vor diesem Hintergrund lag der Schwerpunkt des Praktikums auf der Entwicklung und Erweiterung automatisierter Tests in der Test Automation Suite (TAS) der Abteilung. In der TAS werden Prüfungen in Python umgesetzt, manuell gestartet und die Ergebnisse direkt ausgewertet. Die TAS soll anschließend in openQA integriert werden, sodass künftig immer weniger manuell getestet werden muss. Neben der Entwicklung neuer Tests, z.B. zur Paketkontrolle und zum Vergleich von Festplattenlayouts, gehörten die Analyse und Reproduktion von Fehlern auf verschiedenen Testgeräten zu den Aufgaben. Zu Beginn des Praktikums stand außerdem die Einarbeitung in openQA, das zur automatisierten allseitigen Betriebssystemprüfung eingesetzt wird. Nachdem angefangen wurde die openQA-Umgebung von einem anderen Praktikanten auf dem Firmenserver aufgebaut zu werden, verlagerte sich mein Schwerpunkt auf die TAS. Die Tätigkeiten ermöglichten Einblicke in professionelle Entwicklungsabläufe sowie in den praktischen Umgang mit Git, Ticketsystemen und internen Entwicklungswerkzeugen.
 #pagebreak()
-  
+
 == Projektziele und/oder Aufgabenbereiche
 Ziel des Praktikums war es, die Testautomatisierung der Abteilung QA/I zu unterstützen und dabei die Arbeitsweise der Qualitätssicherung in der Praxis kennenzulernen. Im Mittelpunkt steht die Test Automation Suite (TAS), in der neue Prüfungen entwickelt, manuell gestartet und ihre Ergebnisse ausgewertet werden. Die TAS soll mittelfristig in openQA integriert werden, damit weniger manuell getestet werden muss.
 
@@ -257,9 +257,23 @@ Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
     - Punkte bestimmen, die im Implementierungsticket abgehackt werden können
   Eine andere befugte Person genehmigt dem merge-request dieses Plantickets nach dem Review und Ergänzungen/Korrekturen vom Bearbeiter.
 
-+ *Implementierung durchführen:* Das Implementierungsticket wird hierbei komplett durchgearbeitet / programmiert
++ *Umsetzung:*  Hierbei wird das Implementierungsticket komplett durchgearbeitet / programmiert:
+  - Dafür wird ein neuer Umsetzungs-Branch angelegt.
+  - Nach der Umsetzung wird es wie im Ticket beschrieben auf einem oder verschiedenen Geräten mit einem oder verschiedenen Anfangsbedingungen getestet.
+  - Nach erfolgreichem Testen und Reviewing von einer oder mehrerer befugten Personen wird die Dokumentation zur TAS mit dem Textsatzsystem _Typst_ erweitert.
+  - Schlussendlich wird der Test in die main-Branch gemerged.
 
 == Eigene Arbeitspakete und Tätigkeiten
+
+=== SD-Karten-Testing Ticket
+
+=== Analyse und Reproduktion von Fehlern
+
+=== Planung neuer Prüfungen
+
+===
+
+=== Security Kernel Testing
 
 == Ergebnisse
 
