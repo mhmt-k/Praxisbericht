@@ -202,26 +202,26 @@ Da der Aufbau von openQA auf dem Firmenserver von einem anderen Praktikanten üb
 == Grundlagen
 Das System basiert auf folgenden Grundlagen:
 
-- *Testprozeduren (Procedures):* Bildet mehrstufigen Testablauf ab, wo üblicherweise mehrere Checks und Benchmarks hintereinander ausgeführt und am Schluss ein Testreport erstellt wird.
+- *Testprozeduren (Procedures):* Bildet mehrstufigen Testablauf ab, wo üblicherweise mehrere Checks und Benchmarks hintereinander ausgeführt werden und am Schluss ein Testreport erstellt wird.
 - *Checks:* Prüfen eines bestimmten Funktions des Geräts und geben dabei Testergebnisse aus.
 - *Collects:* Sammeln spezifische Informationen über Zustände oder Bauteile eines Systems ab. Diese sollten immer erfolgreich sein und können getrennt von allem immer aufgerufen werden.
 - *Benchmarks:* Diese sammeln Leistungsdaten einer Hardwarekomponente. Benchmarks sollten immer erfolgreich sein, solange die zu testende Hardware vorhanden ist und die nötigen Treiber installiert sind. Daher werden Benchmarks immer erst nach den Checks durchgeführt.
-- *Dependencies:* Einige Checks und Benchmarks setzen zusätzliche Software, Tools, Packete voraus.
+- *Dependencies:* Einige Checks und Benchmarks setzen zusätzliche Software, Tools oder Pakete voraus.
 
-Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) oder Misserfolg. Ebenso können Messdaten (harvest_data) mitgegeben werden. Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiter arbeiten zu können.
+Dabei liefert jeder Test ein Ergebnis mit Erfolg (StepResult) oder Misserfolg. Ebenso können Messdaten (harvest_data) mitgegeben werden. Viele Tests führen Kommandobefehle mittels z.B. der run_cmd_t() Funktion aus, um mit den Ausgaben dieser dann weiterarbeiten zu können.
 #pagebreak()
 == Arbeitsablauf
 Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
 
-(Falls es noch nicht existiert, wird erst das Implementierungticket basierend auf dem Konzeptticket erstellt. Falls dies nicht der Fall ist, wird ab Punkt 4. angefangen)
+(Falls es noch nicht existiert, wird erst das Implementierungsticket basierend auf dem Konzeptticket erstellt. Falls dies nicht der Fall ist, wird ab Punkt 4. angefangen)
 
 + *Konzeptticket:* Es wurde vorher vom Vorgesetzten ein Konzept eines bestimmten Test erstellt mit der Beschreibung der grundlegenden Funktionen des Tests.
 
-+ *Recherche:* Basierend auf dem Konzeptticket wird darüber recherchiert was genutzt werden könnte, um diesen Test auszuführen. Dabei stellt man sich die Fragen:
++ *Recherche:* Basierend auf dem Konzeptticket wird darüber recherchiert, was genutzt werden könnte, um diesen Test auszuführen. Dabei stellt man sich die Fragen:
 
   - Welche Terminal Commands (Bash) wären passend für den Ablauf des Tests und wie sollen diese ungefähr benutzt werden?
   - Welche eventuell nutzbaren extra Tools könnte man zur Verfügung stellen und wie sollen diese ungefähr benutzt werden?
-  - Stellt die aktuelle Version der TAS schon bestimmte Funktionen bereit, die bei diesem Test genutzt werden könnten und wie?
+  - Stellt die aktuelle Version der TAS schon bestimmte Funktionen bereit, die bei diesem Test genutzt werden könnten, und wie?
   - Decken sich die letzten Punkte eventuell in ihren Funktion schon ab?
 
 + *Implementierungsticket erstellen*: Dies kann während des letzten Punktes schon begonnen sein. Das Ticket wird nach diesem Template gründlich beschrieben:
@@ -231,7 +231,7 @@ Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
     - In welchem Kontext soll die Funktion genutzt werden?
   + *Zustandsanalyse:*
     - Wie wird manuell getestet?
-    - Was gibt es an bestehenden skripten?
+    - Was gibt es an bestehenden Skripten?
   + *Anforderungsanalyse:*
     - Was muss die TAS / die Funktion bereitstellen?
     - Was kann die TAS nicht bereitstellen und warum? ("Einschränkungen")
@@ -266,7 +266,15 @@ Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
 == Eigene Arbeitspakete und Tätigkeiten
 
 === SD-Karten-Testing Ticket
+- *Test für SD-Karten:* Ein Python-Test, bei dem die Funktionalität vom Mounten, Lesen und Schreiben bei SD-Karten geprüft wird auf unseren Testgeräten. Dafür muss erst die Gerätedatei per _run_cmd_ mit den entsprechenden Befehlen gefunden und damit gemountet werden. Danach muss zur SD-Karten-Directory gewechselt und ein Schreibe- und Lesetest ausgeführt werden. Vor und nach diesem Schritt muss der Speicher geleert werden.
 
+- *Allgemeiner Speichermedien-Test:* Beim Testen dieses Skripts ist aufgefallen, dass die Gerätedatei bei bestimmten Laptops,
+  nicht als typische SD-Karten-Gerätedatei angezeigt wurde, sondern als typische Gerätedatei für USB-Sticks.
+  Der Grund war hierfür, dass das Lesegäret beim Laptop ein Adapter war, der SD-Karten dem Laptop, als USB-Stick anzeigen lässt.
+  Dadurch entwickelte sich der Test zu einem allgemeinen Test für Speichermedien. Um spezifische Medien mounten und testen zu können,
+  soll bei den Metadaten der Speichermedien Label gesetzt werden. Dieser Check wurde danach ebenfalls auf mehreren Geräten getestet und dokumentiert.
+
+#pagebreak()
 === Analyse und Reproduktion von Fehlern
 
 === Planung neuer Prüfungen
