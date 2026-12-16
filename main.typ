@@ -276,7 +276,7 @@ Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
 
 #pagebreak()
 === Analyse und Reproduktion von Fehlern
-
+- Es wurde berichtet, dass bei der Ausführung von Benchmarks in der TAS die iGPU (schwache energieeffiziente integrierte GPU in der CPU) statt der dGPU (starke dedizierte GPU) 
 === Planung neuer Prüfungen
 
 ===
