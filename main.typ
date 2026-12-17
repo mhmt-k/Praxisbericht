@@ -270,13 +270,15 @@ Die Arbeit an einer Aufgabe folgte gewöhnlich dem Verlauf:
 
 - *Allgemeiner Speichermedien-Test:* Beim Testen dieses Skripts ist aufgefallen, dass die Gerätedatei bei bestimmten Laptops,
   nicht als typische SD-Karten-Gerätedatei angezeigt wurde, sondern als typische Gerätedatei für USB-Sticks.
-  Der Grund war hierfür, dass das Lesegäret beim Laptop ein Adapter war, der SD-Karten dem Laptop, als USB-Stick anzeigen lässt.
+  Der Grund war hierfür, dass das Lesegäret beim Laptop ein Adapter war, der SD-Karten dem Laptop als USB-Stick anzeigen lässt.
   Dadurch entwickelte sich der Test zu einem allgemeinen Test für Speichermedien. Um spezifische Medien mounten und testen zu können,
   soll bei den Metadaten der Speichermedien Label gesetzt werden. Dieser Check wurde danach ebenfalls auf mehreren Geräten getestet und dokumentiert.
 
 #pagebreak()
 === Analyse und Reproduktion von Fehlern
-- Es wurde berichtet, dass bei der Ausführung von Benchmarks in der TAS die iGPU (schwache energieeffiziente integrierte GPU in der CPU) statt der dGPU (starke dedizierte GPU) 
+- Es wurde berichtet, dass bei der Ausführung von Benchmarks in der TAS die iGPU (schwache energieeffiziente integrierte GPU in der CPU), statt der dGPU (starke dedizierte GPU) ausgewählt wurde und daher die Benchmarks nicht wie vorgesehen liefen. Das Problem wurde eingegrenzt, indem man ca. 8 Geräte getestet und herausgefunden hat, dass Geräte mit AMD GPUs nur dieses Problem vorweisen. Es gab schon im Code, des auszuführenden Tests, eine Environment Variable, die dafür sorgt, dass die richtige GPU ausgewählt wird. Trotzdem war die Schlussfolgerung, dass vulkan die Reihenfolge der GPUs (dGPU und iGPU) trotzdem umvertauscht und daher die falsche gewählt wird. Als das erkannt wurde, wurden die erreichten Kenntnisse dokumentiert und weiter an die Dev-Abteilung weitergeleitet, da dieses Problem ein generelles Geräteproblem darstellt und daher von der anderen Abteilung behoben werden muss.
+- 
+
 === Planung neuer Prüfungen
 
 ===
